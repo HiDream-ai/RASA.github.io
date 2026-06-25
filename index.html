@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="title" content="RASA: Disentangled Spatial-Motional Priors for Cross-Identity Character Animation">
-  <meta name="description" content="Supplementary material for RASA, a framework for cross-identity character animation with disentangled spatial and motional priors.">
+  <meta name="description" content="[ECCV 2026] RASA, a framework for cross-identity character animation with disentangled spatial and motional priors.">
   <meta name="theme-color" content="#f6f8fc">
   <title>RASA: Disentangled Spatial-Motional Priors for Cross-Identity Character Animation</title>
   <link rel="icon" type="image/x-icon" href="static/images/academic_graduate_cap_icon_225725.ico">
@@ -236,6 +236,11 @@
       color: var(--blue);
       font-size: 0.72em;
       font-weight: 760;
+    }
+
+    .authors .author-mark {
+      color: var(--coral);
+      margin-left: 0.05em;
     }
 
     .affiliations {
@@ -478,6 +483,58 @@
       gap: 2rem;
     }
 
+    .bibtex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .bibtex-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .copy-bibtex-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(47, 111, 237, 0.22);
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 247, 251, 0.92));
+      color: var(--blue);
+      padding: 0.55rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .copy-bibtex-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--small-shadow);
+    }
+
+    .copy-bibtex-btn.copied {
+      border-color: rgba(19, 166, 179, 0.35);
+      color: var(--cyan);
+    }
+
+    .bibtex-block {
+      margin: 0;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(245, 247, 251, 0.72);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     footer {
       padding: 3rem 0;
       background: #111827;
@@ -593,21 +650,22 @@
       <p class="hero-subline">Reference-aware alignment for robust character animation.</p>
       <div class="hero-meta">
         <div class="authors">
-          <span><a href="https://orcid.org/0009-0003-9885-5217">Zhen Xiao</a><sup>1</sup></span>
-          <span><a href="https://orcid.org/0009-0009-8576-3309">Zhen Shen</a><sup>2</sup></span>
+          <span><a href="https://orcid.org/0009-0003-9885-5217">Zhen Xiao</a><sup>1</sup><sup class="author-mark">*</sup></span>
+          <span><a href="https://orcid.org/0009-0009-8576-3309">Zhen Shen</a><sup>2</sup><sup class="author-mark">&dagger;</sup></span>
           <span><a href="https://orcid.org/0000-0002-7485-9198">Zhaofan Qiu</a><sup>2</sup></span>
           <span><a href="https://orcid.org/0000-0001-7587-101X">Ting Yao</a><sup>2</sup></span>
           <span><a href="https://orcid.org/0000-0003-0077-9715">Xueliang Liu</a><sup>1</sup></span>
           <span><a href="https://orcid.org/0000-0002-5990-7307">Tao Mei</a><sup>2</sup></span>
         </div>
         <div class="affiliations"><sup>1</sup> Hefei University of Technology, Hefei, China  <sup>2</sup> HiDream.ai Inc.</div>
-        <!-- <div class="author-note"><sup>*</sup> Work done during internship at HiDream.ai.</div> -->
+        <div class="author-note"><sup>*</sup> Work done during internship at HiDream.ai. <sup>&dagger;</sup> Project leader.</div>
       </div>
       <nav class="quick-links" aria-label="Page sections">
         <a href="#abstract-title">Abstract</a>
         <a href="./static/pdfs/paper.pdf">Paper</a>
         <a href="#" aria-disabled="true">Code</a>
         <a href="#" aria-disabled="true">Model</a>
+        <a href="#citation-title">Citation</a>
       </nav>
     </div>
   </header>
@@ -720,6 +778,22 @@
         </div>
       </div>
     </section>
+
+    <section aria-labelledby="citation-title">
+      <div class="shell text-panel">
+        <div class="section-heading"><h2 id="citation-title">Citation</h2></div>
+        <div class="bibtex-header">
+          <p>If you find this work useful, please cite our paper:</p>
+          <button class="copy-bibtex-btn" type="button" onclick="copyBibTeX()"><span class="copy-text">Copy BibTeX</span></button>
+        </div>
+        <pre class="bibtex-block" id="bibtex-code">@inproceedings{xiao2026rasa,
+  title={RASA: Disentangled Spatial-Motional Priors for Cross-Identity Character Animation},
+  author={Xiao, Zhen and Shen, Zhen and Qiu, Zhaofan and Yao, Ting and Liu, Xueliang and Mei, Tao},
+  booktitle={European Conference on Computer Vision (ECCV)},
+  year={2026}
+}</pre>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -731,6 +805,33 @@
   <a class="to-top" href="#top" aria-label="Back to top">&#8593;</a>
 
   <script>
+    function copyBibTeX() {
+      const bibtexElement = document.getElementById('bibtex-code');
+      const button = document.querySelector('.copy-bibtex-btn');
+      const copyText = button.querySelector('.copy-text');
+
+      if (!bibtexElement) return;
+
+      function showCopied() {
+        button.classList.add('copied');
+        copyText.textContent = 'Copied!';
+        setTimeout(function () {
+          button.classList.remove('copied');
+          copyText.textContent = 'Copy BibTeX';
+        }, 2000);
+      }
+
+      navigator.clipboard.writeText(bibtexElement.textContent).then(showCopied).catch(function () {
+        const textArea = document.createElement('textarea');
+        textArea.value = bibtexElement.textContent;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showCopied();
+      });
+    }
+
     document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
       const track = carousel.querySelector('.track');
       const slides = Array.from(carousel.querySelectorAll('.slide'));
@@ -791,17 +892,3 @@
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
